@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <title>应用使用时长仪表盘</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="page">
+    <header class="header">
+        <div class="title-group">
+            <h1>Usage Pulse</h1>
+            <p class="subtitle">今日应用使用时长分布</p>
+        </div>
+        <div class="summary">
+            <div class="metric">
+                <span class="label">今日总时长</span>
+                <span class="value" id="total-minutes">-- min</span>
+            </div>
+            <div class="metric">
+                <span class="label">当前活跃应用</span>
+                <span class="value" id="current-app">--</span>
+            </div>
+            <div class="metric">
+                <span class="label">日期</span>
+                <span class="value" id="today-date">--</span>
+            </div>
+            <a class="settings-link" href="{{ url_for('settings_page') }}">设置 · 黑名单</a>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="card chart-card">
+            <h2>今日使用占比</h2>
+            <div class="chart-wrapper">
+                <canvas id="usage-donut"></canvas>
+            </div>
+            <p class="hint">数据每秒采样一次，仅在本机本地文件中保存。</p>
+        </section>
+
+        <section class="card trend-card">
+            <h2>过去 7 天总时长变化</h2>
+            <div class="chart-wrapper line-wrapper">
+                <canvas id="trend-line"></canvas>
+            </div>
+            <p class="hint">按天汇总最近 7 天的总使用时长，便于观察趋势。</p>
+        </section>
+
+        <section class="card list-card">
+            <h2>应用明细</h2>
+            <div class="app-list" id="app-list">
+                <!-- rows injected by JS -->
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
+

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <title>Usage Pulse · 黑名单设置</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+<div class="page">
+    <header class="header">
+        <div class="title-group">
+            <h1>Usage Pulse</h1>
+            <p class="subtitle">应用黑名单设置</p>
+        </div>
+        <div class="summary">
+            <a class="settings-link" href="{{ url_for('index') }}">返回仪表盘</a>
+        </div>
+    </header>
+
+    <main class="main single-column">
+        <section class="card">
+            <h2>要忽略的应用（黑名单）</h2>
+            <p class="hint">
+                这里填写你不想统计的可执行文件名，例如 <code>SearchHost.exe</code>、<code>SystemSettings.exe</code> 等。
+                所有采集记录仍会写入原始日志文件，但在统计和可视化时会自动忽略。
+            </p>
+
+            <div class="blacklist-editor">
+                <ul id="blacklist-list" class="blacklist-list">
+                    <!-- items injected by JS -->
+                </ul>
+
+                <div class="blacklist-form">
+                    <input id="blacklist-input" class="text-input" type="text" placeholder="例如：SearchHost.exe" />
+                    <button id="blacklist-add" class="primary-btn">添加</button>
+                </div>
+
+                <p class="hint small">
+                    提示：可以从仪表盘右侧“应用明细”里观察实际的进程名，再复制到这里。
+                </p>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='settings.js') }}"></script>
+</body>
+</html>
+
